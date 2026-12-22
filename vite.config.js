@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
 export default defineConfig({
-  base: './',
+  base: '/new-year-qr-gifts/',
   plugins: [viteSingleFile({ useRecommendedBuildConfig: false, removeViteModuleLoader: true })],
   build: {
     modulePreload: { polyfill: false },
