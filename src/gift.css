@@ -5,9 +5,28 @@
 .background-media { position: absolute; z-index: -4; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
 .gift--winter .background-media { object-position: 62% 50%; }
 .video-poster { z-index: -5; filter: saturate(0.65); }
+.family-collage { position: absolute; z-index: -4; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: 'first center second'; gap: 4px; background: var(--p-night-950); }
+.family-photo { min-width: 0; height: 100%; margin: 0; overflow: hidden; }
+.family-photo--first { grid-area: first; }
+.family-photo--center { grid-area: center; }
+.family-photo--second { grid-area: second; }
+.family-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.family-photo--first img { object-position: 50% 50%; }
+.family-photo--center img { object-position: 51% 50%; }
+.family-photo--second img { object-position: 50% 42%; }
+.family-photo--first img, .family-photo--second img { filter: brightness(0.72) saturate(0.85); }
+.family-photo--center img { filter: brightness(0.88) saturate(0.94); }
 .media-scrim { position: absolute; z-index: -2; inset: 0; background: linear-gradient(180deg, oklch(0.14 0.025 180 / 0.36) 0%, oklch(0.14 0.025 180 / 0.1) 30%, oklch(0.14 0.025 180 / 0.88) 100%); }
-.gift--fireworks .media-scrim { background: linear-gradient(180deg, oklch(0.13 0.035 265 / 0.36) 0%, oklch(0.13 0.035 265 / 0.2) 26%, oklch(0.13 0.035 265 / 0.9) 100%); }
+.gift--fireworks .media-scrim { background: linear-gradient(180deg, oklch(0.13 0.035 265 / 0.38) 0%, oklch(0.13 0.035 265 / 0.16) 26%, oklch(0.13 0.035 265 / 0.93) 100%); }
 .snow-canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+@media (max-width: 699px) {
+  .family-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) 150px; grid-template-areas: 'center center' 'first second'; gap: 3px; }
+  .family-photo--center img { object-position: 51% 50%; }
+  .family-photo--second img { object-position: 50% 32%; }
+  .gift--fireworks .gift-content { padding-bottom: 150px; }
+  .gift--fireworks .media-scrim { background: linear-gradient(180deg, oklch(0.13 0.035 265 / 0.26) 0%, oklch(0.13 0.035 265 / 0.12) 20%, oklch(0.13 0.035 265 / 0.94) 66%, oklch(0.13 0.035 265 / 0.88) 74%, oklch(0.13 0.035 265 / 0.2) 82%, oklch(0.13 0.035 265 / 0.12) 100%); }
+}
 .gift-mark { position: absolute; z-index: 2; top: max(24px, env(safe-area-inset-top)); left: max(24px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--text-on-dark); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .gift-mark svg { color: var(--accent); }
 .gift-content { position: relative; z-index: 1; width: 100%; max-width: 700px; padding-top: 112px; }
