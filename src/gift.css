@@ -1,0 +1,55 @@
+@import './styles.css';
+
+.gift-body { background: var(--surface-page); color: var(--text-on-dark); overflow-x: hidden; }
+.gift { position: relative; isolation: isolate; min-height: 100dvh; display: grid; align-items: end; overflow: hidden; padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+.background-media { position: absolute; z-index: -4; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+.gift--winter .background-media { object-position: 62% 50%; }
+.video-poster { z-index: -5; filter: saturate(0.65); }
+.media-scrim { position: absolute; z-index: -2; inset: 0; background: linear-gradient(180deg, oklch(0.14 0.025 180 / 0.36) 0%, oklch(0.14 0.025 180 / 0.1) 30%, oklch(0.14 0.025 180 / 0.88) 100%); }
+.gift--fireworks .media-scrim { background: linear-gradient(180deg, oklch(0.13 0.035 265 / 0.36) 0%, oklch(0.13 0.035 265 / 0.2) 26%, oklch(0.13 0.035 265 / 0.9) 100%); }
+.snow-canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gift-mark { position: absolute; z-index: 2; top: max(24px, env(safe-area-inset-top)); left: max(24px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--text-on-dark); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.gift-mark svg { color: var(--accent); }
+.gift-content { position: relative; z-index: 1; width: 100%; max-width: 700px; padding-top: 112px; }
+.gift--fireworks .gift-content { max-width: 720px; }
+.gift-eyebrow { margin: 0 0 16px; color: var(--p-gold-200); font-size: 12px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; }
+.gift h1 { margin: 0; max-width: 12ch; font-family: 'Cormorant Garamond', serif; font-size: clamp(58px, 16vw, 104px); font-weight: 600; line-height: 0.85; letter-spacing: -0.045em; text-wrap: balance; }
+.gift h1 em { color: var(--p-gold-200); font-weight: 600; }
+.gift-rule { width: 56px; height: 1px; margin: 28px 0 24px; background: var(--accent); }
+.gift-message { max-width: 62ch; margin: 0; color: var(--text-on-dark); font-size: 16px; line-height: 1.75; text-wrap: pretty; }
+.gift-closing { max-width: 60ch; margin: 16px 0 0; color: var(--text-muted-light); font-size: 16px; line-height: 1.7; }
+.gift-signature { margin: 24px 0 0; color: var(--p-gold-200); font-family: 'Cormorant Garamond', serif; font-size: 25px; font-style: italic; font-weight: 600; line-height: 1.25; }
+.video-controls { position: absolute; z-index: 3; top: max(24px, env(safe-area-inset-top)); right: max(24px, env(safe-area-inset-right)); display: flex; gap: 8px; }
+.icon-button { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid oklch(0.96 0.015 88 / 0.32); border-radius: 50%; background: oklch(0.16 0.03 265 / 0.56); color: var(--text-on-dark); backdrop-filter: blur(12px); transition: background-color 180ms ease-out, transform 180ms ease-out; }
+.icon-button:hover { background: oklch(0.29 0.05 265 / 0.78); }
+.icon-button:active { transform: scale(0.94); }
+.icon-button:disabled { cursor: not-allowed; opacity: 0.45; }
+.media-status { position: absolute; z-index: 3; top: max(84px, env(safe-area-inset-top)); right: max(24px, env(safe-area-inset-right)); max-width: 260px; margin: 0; color: var(--text-on-dark); font-size: 12px; text-align: right; }
+.media-status:empty { display: none; }
+
+@media (min-width: 700px) {
+  .gift { padding: 48px 56px; }
+  .gift-mark { top: 40px; left: 56px; }
+  .gift-content { padding-top: 128px; padding-bottom: 20px; }
+  .gift--fireworks .gift-content { margin-left: auto; }
+  .gift-message, .gift-closing { font-size: 18px; }
+  .gift-signature { font-size: 29px; }
+  .video-controls { top: 40px; right: 56px; }
+  .media-status { top: 100px; right: 56px; }
+}
+
+@media (min-width: 1100px) {
+  .gift { padding: 56px 80px; }
+  .gift-mark { left: 80px; }
+  .gift-content { margin-left: 5vw; }
+  .gift--fireworks .gift-content { margin-left: auto; margin-right: 3vw; }
+  .video-controls { right: 80px; }
+}
+
+@media (max-width: 420px) {
+  .gift-mark span { display: none; }
+  .gift h1 { font-size: clamp(54px, 17vw, 72px); }
+  .gift-content { padding-top: 96px; }
+  .gift-rule { margin: 24px 0 20px; }
+  .gift-message, .gift-closing { line-height: 1.65; }
+}

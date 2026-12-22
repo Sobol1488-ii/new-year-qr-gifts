@@ -1,0 +1,42 @@
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/manrope-cyrillic-400-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/manrope-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/manrope-cyrillic-600-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/manrope-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/cormorant-garamond-cyrillic-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('/fonts/cormorant-garamond-cyrillic-600-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root {
+  --p-forest-950: oklch(0.19 0.035 165);
+  --p-forest-900: oklch(0.24 0.045 165);
+  --p-forest-800: oklch(0.31 0.055 165);
+  --p-night-950: oklch(0.18 0.03 265);
+  --p-gold-300: oklch(0.84 0.12 82);
+  --p-gold-200: oklch(0.91 0.08 88);
+  --p-paper-100: oklch(0.975 0.015 88);
+  --p-paper-200: oklch(0.93 0.022 88);
+  --surface-page: var(--p-forest-950);
+  --surface-card: var(--p-paper-100);
+  --text-on-dark: var(--p-paper-100);
+  --text-on-light: var(--p-forest-950);
+  --text-muted-light: var(--p-paper-200);
+  --accent: var(--p-gold-300);
+  --button-hover: var(--p-forest-800);
+  --radius-card: 24px;
+  --radius-control: 999px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+button, summary { cursor: pointer; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

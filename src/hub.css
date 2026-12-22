@@ -1,0 +1,43 @@
+@import './styles.css';
+
+.hub-body { min-height: 100dvh; background: var(--surface-page); color: var(--text-on-dark); }
+.hub { width: 100%; max-width: 1120px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.hub-header { max-width: 760px; }
+.hub-mark { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; color: var(--p-gold-200); font-size: 12px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+.hub h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(50px, 12vw, 88px); font-weight: 600; line-height: 0.95; letter-spacing: -0.04em; }
+.hub h1 em { color: var(--p-gold-200); font-weight: 600; }
+.hub-header > p { max-width: 65ch; margin: 24px 0 0; color: var(--text-muted-light); font-size: 16px; line-height: 1.75; }
+.hub-notice { margin: 32px 0; padding: 16px 0; border-top: 1px solid oklch(0.91 0.08 88 / 0.32); border-bottom: 1px solid oklch(0.91 0.08 88 / 0.32); color: var(--p-paper-200); font-size: 14px; line-height: 1.7; }
+.gift-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.qr-card { min-width: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--surface-card); color: var(--text-on-light); box-shadow: 0 20px 70px oklch(0.09 0.02 165 / 0.28); }
+.card-preview { position: relative; height: 180px; overflow: hidden; background: var(--p-forest-900); }
+.card-preview::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, oklch(0.14 0.03 165 / 0.72)); }
+.card-preview img, .card-preview video { width: 100%; height: 100%; object-fit: cover; }
+.card-preview span { position: absolute; z-index: 1; left: 20px; bottom: 16px; color: var(--text-on-dark); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.card-body { padding: 24px; }
+.card-body h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1.1; }
+.card-body > p { min-height: 54px; margin: 12px 0 24px; color: var(--p-forest-800); font-size: 14px; line-height: 1.65; }
+.qr-frame { display: grid; place-items: center; width: 100%; padding: 16px; border: 1px solid oklch(0.31 0.055 165 / 0.16); border-radius: 16px; background: var(--p-paper-100); }
+.qr-canvas { width: 220px; max-width: 100%; height: auto; aspect-ratio: 1; }
+.card-actions { display: grid; gap: 12px; margin-top: 24px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 18px; border: 1px solid transparent; border-radius: var(--radius-control); font-size: 14px; font-weight: 600; line-height: 1.3; text-align: center; transition: background-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out; }
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(0); }
+.button--primary { background: var(--p-forest-950); color: var(--text-on-dark); }
+.button--primary:hover { background: var(--button-hover); }
+.button--secondary { border-color: oklch(0.31 0.055 165 / 0.3); background: transparent; color: var(--p-forest-950); }
+.button--secondary:hover { background: var(--p-paper-200); }
+.customize { margin-top: 32px; border-top: 1px solid oklch(0.91 0.08 88 / 0.32); border-bottom: 1px solid oklch(0.91 0.08 88 / 0.32); }
+.customize summary { display: flex; align-items: center; min-height: 56px; color: var(--p-gold-200); font-size: 14px; font-weight: 600; }
+.customize > div { max-width: 70ch; padding: 0 0 20px; color: var(--text-muted-light); font-size: 14px; }
+.customize p { margin: 0 0 12px; }
+.demo-credits { margin-top: 20px; color: var(--text-muted-light); font-size: 12px; line-height: 1.7; }
+.demo-credits a { min-height: 44px; display: inline-flex; align-items: center; color: var(--p-gold-200); text-decoration: underline; text-underline-offset: 3px; }
+.demo-credits a:hover { color: var(--text-on-dark); }
+code { padding: 2px 6px; border-radius: 5px; background: oklch(0.31 0.055 165 / 0.6); color: var(--text-on-dark); overflow-wrap: anywhere; }
+
+@media (min-width: 700px) {
+  .hub { padding: 64px 40px; }
+  .gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-body { padding: 28px; }
+}
