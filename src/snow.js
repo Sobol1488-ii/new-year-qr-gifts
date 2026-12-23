@@ -10,18 +10,21 @@ export function startSnow(canvas) {
     return {
       x: Math.random() * width,
       y: initial ? Math.random() * height : -8,
-      radius: 0.8 + Math.random() * 2.2,
-      speed: 0.18 + Math.random() * 0.55,
+      radius: 1.2 + Math.random() * 2.4,
+      speed: 0.24 + Math.random() * 0.62,
       drift: -0.18 + Math.random() * 0.36,
       phase: Math.random() * Math.PI * 2,
-      opacity: 0.25 + Math.random() * 0.55,
+      opacity: 0.45 + Math.random() * 0.45,
     };
   }
 
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
+    const nextWidth = canvas.clientWidth;
+    const nextHeight = canvas.clientHeight;
+    if (nextWidth === width && nextHeight === height && flakes.length > 0) return;
+    width = nextWidth;
+    height = nextHeight;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
