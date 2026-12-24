@@ -13,6 +13,7 @@ export default defineConfig({
         gift2: resolve(import.meta.dirname, 'gift-2.html'),
         gift3: resolve(import.meta.dirname, 'gift-3.html'),
         gift4: resolve(import.meta.dirname, 'gift-4.html'),
+        gift5: resolve(import.meta.dirname, 'gift-5.html'),
       },
     },
   },

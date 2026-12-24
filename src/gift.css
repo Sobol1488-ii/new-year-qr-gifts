@@ -90,3 +90,24 @@
   .gift-rule { margin: 24px 0 20px; }
   .gift-message, .gift-closing { line-height: 1.65; }
 }
+
+.gift--friends-two { background: oklch(0.14 0.035 285); }
+.gift--friends-two .background-media { height: 100dvh; object-fit: contain; object-position: 50% 0%; }
+.gift--friends-two .media-scrim { background: linear-gradient(180deg, oklch(0.14 0.035 285 / 0.14) 0%, oklch(0.14 0.035 285 / 0.04) 28%, oklch(0.14 0.035 285 / 0.72) 54%, oklch(0.14 0.035 285 / 0.98) 100%); }
+.gift--friends-two .gift-content { padding-top: calc(55.43vw + 196px); }
+.friends-gallery { position: absolute; z-index: -3; top: max(216px, calc(55.43vw + 16px)); right: max(20px, env(safe-area-inset-right)); left: max(20px, env(safe-area-inset-left)); display: grid; grid-template-columns: 0.85fr 1.3fr 0.85fr; grid-template-rows: repeat(2, 76px); gap: 8px; pointer-events: none; }
+.friends-gallery-photo { min-width: 0; min-height: 0; margin: 0; overflow: hidden; border: 1px solid oklch(0.91 0.08 88 / 0.52); border-radius: 14px; opacity: 0.94; box-shadow: 0 16px 48px oklch(0.1 0.025 270 / 0.35); }
+.friends-gallery-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 40%; }
+.friends-gallery-photo--second { grid-column: 1; grid-row: 1; transform: rotate(-2deg); }
+.friends-gallery-photo--center { grid-column: 2; grid-row: 1 / 3; transform: translateY(-4px); }
+.friends-gallery-photo--center img { object-position: 50% 48%; }
+.friends-gallery-photo--fourth { grid-column: 3; grid-row: 1 / 3; transform: rotate(2deg); }
+.friends-gallery-photo--fifth { grid-column: 1; grid-row: 2; transform: rotate(1deg); }
+.friends-gallery-photo--fifth img { object-position: 62% 45%; }
+
+@media (min-width: 700px) {
+  .gift--friends-two .background-media { height: 52dvh; object-fit: contain; object-position: 50% 0%; }
+  .gift--friends-two .gift-content { max-width: min(700px, calc(100% - 300px)); padding-top: clamp(280px, 34vh, 340px); }
+  .gift--friends-two h1 { font-size: clamp(72px, 10vw, 96px); }
+  .friends-gallery { top: 64px; right: 4vw; left: auto; width: clamp(260px, 28vw, 330px); grid-template-rows: repeat(2, 84px); }
+}
