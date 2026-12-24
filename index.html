@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10261f">
-  <meta name="description" content="Два новогодних поздравления и QR-коды для них.">
+  <meta name="description" content="Три новогодних поздравления и отдельные QR-коды для них.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310261f'/%3E%3Cpath d='M32 10l4.2 13.8L50 28l-13.8 4.2L32 46l-4.2-13.8L14 28l13.8-4.2z' fill='%23efd58d'/%3E%3C/svg%3E" type="image/svg+xml">
-  <title>Два новогодних подарка — QR-коды</title>
+  <title>Три новогодних подарка — QR-коды</title>
 </head>
 <body class="hub-body">
   <main class="hub">
     <header class="hub-header">
       <div class="hub-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Новогодняя мастерская</span></div>
-      <h1>Два подарка.<br><em>Два маленьких чуда.</em></h1>
+      <h1>Три подарка.<br><em>Три маленьких чуда.</em></h1>
       <p>Каждый QR-код открывает отдельное поздравление. Можно проверить страницы, скачать коды и добавить их на открытку или упаковку.</p>
     </header>
 
@@ -24,6 +24,7 @@
       <article class="qr-card" data-qr="1">
         <div class="card-preview card-preview--winter">
           <img src="./media/winter.jpg" alt="Заснеженные ели в праздничных огнях">
+          <canvas class="card-snow" data-card-snow aria-hidden="true"></canvas>
           <span>Фотофон и снег</span>
         </div>
         <div class="card-body">
@@ -40,6 +41,7 @@
       <article class="qr-card" data-qr="2">
         <div class="card-preview card-preview--fireworks">
           <img src="./media/memory-1.jpg" alt="Фотография из видеопоздравления">
+          <canvas class="card-snow" data-card-snow aria-hidden="true"></canvas>
           <span>Видео и фотографии</span>
         </div>
         <div class="card-body">
@@ -52,12 +54,29 @@
           </div>
         </div>
       </article>
+
+      <article class="qr-card" data-qr="3">
+        <div class="card-preview card-preview--family">
+          <img src="./media/gift-3-family.jpg" alt="Семейная фотография у новогодних ёлок" width="2200" height="1410">
+          <canvas class="card-snow" data-card-snow aria-hidden="true"></canvas>
+          <span>Семейные фотографии</span>
+        </div>
+        <div class="card-body">
+          <h2>Третий подарок</h2>
+          <p>Тёплое поздравление с четырьмя семейными фотографиями и падающим снегом.</p>
+          <div class="qr-frame"><img class="qr-canvas" alt="QR-код третьего семейного подарка" width="220" height="220"></div>
+          <div class="card-actions">
+            <a class="button button--primary" href="./gift-3.html">Открыть подарок<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+            <a class="button button--secondary qr-download" href="./qr/gift-3.svg" download="gift-3.svg">Скачать SVG<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <details class="customize">
       <summary>Как заменить тексты, фото и видео</summary>
       <div>
-        <p>Все поздравления находятся в <code>src/config.js</code>. Демонстрационные фото и видео хранятся в <code>public/media</code>; личные медиа можно подключить, заменив файлы и пути в <code>gift-1.html</code>, <code>gift-2.html</code> и <code>index.html</code>.</p>
+        <p>Все поздравления находятся в <code>src/config.js</code>. Фотографии и видео хранятся в <code>public/media</code>; личные медиа можно подключить, заменив файлы и пути в HTML-страницах подарков и в <code>index.html</code>.</p>
         <p>После изменения публичного адреса в <code>src/config.js</code> выполните <code>npm run build</code>, чтобы обновить QR-коды.</p>
       </div>
     </details>
