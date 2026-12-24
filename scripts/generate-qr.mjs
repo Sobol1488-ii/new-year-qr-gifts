@@ -9,7 +9,7 @@ const output = new URL('../public/qr/', import.meta.url);
 const inlineQr = {};
 await mkdir(output, { recursive: true });
 
-for (const id of [1, 2, 3]) {
+for (const id of [1, 2, 3, 4]) {
   const target = new URL(`gift-${id}.html`, base).href;
   const options = {
     errorCorrectionLevel: 'H',
