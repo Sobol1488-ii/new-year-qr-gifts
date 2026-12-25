@@ -8,8 +8,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310261f'/%3E%3Cpath d='M32 10l4.2 13.8L50 28l-13.8 4.2L32 46l-4.2-13.8L14 28l13.8-4.2z' fill='%23efd58d'/%3E%3C/svg%3E" type="image/svg+xml">
   <title>Моей семье — С Новым годом</title>
   <script type="module" crossorigin src="/new-year-qr-gifts/assets/snow-DXczANJM.js"></script>
-  <script type="module" crossorigin src="/new-year-qr-gifts/assets/gift-Bkgvb07C.js"></script>
-  <link rel="stylesheet" crossorigin href="/new-year-qr-gifts/assets/gift-Bifh7tyl.css">
+  <script type="module" crossorigin src="/new-year-qr-gifts/assets/gift--oPUSDLK.js"></script>
+  <link rel="stylesheet" crossorigin href="/new-year-qr-gifts/assets/gift-6uKr3oBR.css">
 </head>
 <body class="gift-body" data-gift="family">
   <main class="gift gift--family">
@@ -42,6 +42,25 @@
       <p class="gift-message" data-field="message">Пусть в нашем доме чаще звучит смех, пахнет чем-то вкусным, а на фотографиях остаются только счастливые моменты.</p>
       <p class="gift-closing" data-field="closing">Желаю нам здоровья, объятий без повода, весёлых разговоров и ещё очень много дней, проведённых вместе.</p>
       <p class="gift-signature" data-field="signature">Обнимаю каждого. С большой любовью</p>
+
+      <form class="wish-form" data-wish-form>
+        <h2>Напиши ответное пожелание</h2>
+        <p class="wish-hint" id="wish-hint">Расскажи о мечте или оставь несколько тёплых слов — они сразу придут в Telegram.</p>
+        <label class="wish-label" for="wish-text">Пожелание или мечта</label>
+        <textarea class="wish-textarea" id="wish-text" data-wish-text name="text" rows="4" maxlength="1000" required placeholder="Что ты хочешь пожелать или загадать?" aria-describedby="wish-hint wish-status"></textarea>
+        <div class="wish-honeypot" aria-hidden="true">
+          <label for="wish-website">Веб-сайт</label>
+          <input id="wish-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="wish-form-footer">
+          <span class="wish-count" data-wish-count>0 / 1000</span>
+          <button class="wish-submit" type="submit" data-wish-submit>
+            <span data-wish-button-label>Отправить в Telegram</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+        <p class="wish-status" id="wish-status" data-wish-status role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 </body>
