@@ -1,6 +1,7 @@
 import './gift.css';
 import { gifts } from './config.js';
 import { startSnow } from './snow.js';
+import { initWishForm } from './wishes.js';
 
 const gift = gifts[document.body.dataset.gift];
 if (gift) {
@@ -14,6 +15,7 @@ if (gift) {
 
 const snowCanvas = document.querySelector('[data-snow]');
 if (snowCanvas) startSnow(snowCanvas);
+initWishForm();
 
 const video = document.querySelector('#gift-video');
 if (video) {

@@ -39,6 +39,25 @@
       <p class="gift-message" data-field="message">Спасибо, что с вами можно быть собой, смеяться до слёз и превращать самый обычный вечер в историю, которую хочется запомнить.</p>
       <p class="gift-closing" data-field="closing">Пусть новый год принесёт вам счастье, удачу и исполнение желаний — ну и нам побольше встреч, конечно.</p>
       <p class="gift-signature" data-field="signature">Обнимаю. Вы очень дороги мне</p>
+
+      <form class="wish-form" data-wish-form>
+        <h2>Напиши ответное пожелание</h2>
+        <p class="wish-hint" id="wish-hint">Расскажи о мечте или оставь несколько тёплых слов — они сразу придут в Telegram.</p>
+        <label class="wish-label" for="wish-text">Пожелание или мечта</label>
+        <textarea class="wish-textarea" id="wish-text" data-wish-text name="text" rows="4" maxlength="1000" required placeholder="Что ты хочешь пожелать или загадать?" aria-describedby="wish-hint wish-status"></textarea>
+        <div class="wish-honeypot" aria-hidden="true">
+          <label for="wish-website">Веб-сайт</label>
+          <input id="wish-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="wish-form-footer">
+          <span class="wish-count" data-wish-count>0 / 1000</span>
+          <button class="wish-submit" type="submit" data-wish-submit>
+            <span data-wish-button-label>Отправить в Telegram</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+        <p class="wish-status" id="wish-status" data-wish-status role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
   <script type="module" src="./src/gift.js"></script>
